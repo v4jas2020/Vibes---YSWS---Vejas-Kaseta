@@ -72,3 +72,85 @@ if ('IntersectionObserver' in window) {
   document.body.classList.add('js-ready');
 }
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+(() => {
+  const card = document.querySelector('.pcb-card');
+  const canvas = card?.querySelector('.pcb-background');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const mouse = { x: -1000, y: -1000 };
+  let width, height, traces = [];
+  function resize() {
+    width = card.clientWidth;
+    height = card.clientHeight;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    traces = [];
+    for (let i = 0; i < 35; i++) {
+      const x = Math.random() * width;
+      const y = Math.random() * height;
+      const direction = Math.random() > 0.5 ? 1 : -1;
+      const length = 20 + Math.random() * 70;
+      traces.push({
+        points: [
+          [x, y],
+          [x + length * direction, y],
+          [x + (length + 20) * direction, y + 20],
+          [x + (length + 20) * direction, y + 50]
+        ],
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+  }
+  card.addEventListener('pointermove', (e) => {
+    const rect = card.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  });
+  card.addEventListener('pointerleave', () => {
+    mouse.x = -1000;
+    mouse.y = -1000;
+  });
+  function animate(time) {
+    ctx.clearRect(0, 0, width, height);
+    const dark =
+      document.documentElement.dataset.theme === 'dark';
+    const color = dark ? '90, 180, 255' : '20, 100, 220';
+    for (const trace of traces) {
+      const [x, y] = trace.points[0];
+      const distance = Math.hypot(
+        mouse.x - x,
+        mouse.y - y
+      );
+      const proximity = Math.max(0, 1 - distance / 140);
+      const pulse = (Math.sin(time / 700 + trace.phase) + 1) / 2;
+      const alpha = 0.08 + pulse * 0.07 + proximity * 0.65;
+      ctx.strokeStyle = `rgba(${color}, ${alpha})`;
+      ctx.lineWidth = 1.4;
+      ctx.shadowColor = `rgba(${color}, ${proximity})`;
+      ctx.shadowBlur = proximity * 15;
+      ctx.beginPath();
+      trace.points.forEach(([px, py], i) => {
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      for (const point of [
+        trace.points[0],
+        trace.points[trace.points.length - 1]
+      ]) {
+        ctx.beginPath();
+        ctx.arc(point[0], point[1], 3, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+    ctx.shadowBlur = 0;
+    requestAnimationFrame(animate);
+  }
+  new ResizeObserver(resize).observe(card);
+  resize();
+  requestAnimationFrame(animate);
+})();
+
