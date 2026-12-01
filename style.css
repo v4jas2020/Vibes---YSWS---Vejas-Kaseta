@@ -379,14 +379,11 @@ footer > a:last-child {
     transform: none;
   }
 }
-
-
 .pcb-card {
   position: relative;
   overflow: hidden;
   isolation: isolate;
 }
-
 .pcb-background {
   position: absolute;
   inset: 0;
@@ -397,17 +394,108 @@ footer > a:last-child {
   opacity: 0.65;
   transition: opacity 0.4s ease;
 }
-
 .pcb-card:hover .pcb-background {
   opacity: 1;
 }
-
 .pcb-content {
   position: relative;
   z-index: 1;
 }
-
 [data-theme="dark"] .pcb-background {
   opacity: 0.8;
 }
+/* Super secret terminal css, is secret so shh */
+#secret-terminal {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: min(600px, calc(100vw - 48px));
+    height: 350px;
+    max-height: 80vh;
+    background: #0b1220;
+    color: #b8d8ff;
+    border: 1px solid #31547c;
+    border-radius: 12px;
+    box-shadow: 0 15px 60px rgba(0, 0, 0, 0.4);
+    font-family: monospace;
+    font-size: 13px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+    animation: terminal-open 0.2s ease-out;
+}
+#secret-terminal[hidden] {
+    display: none !important;
+}
+.terminal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #152238;
+    padding: 10px 14px;
+    border-bottom: 1px solid #31547c;
+    flex-shrink: 0;
+}
+#terminal-close {
+    background: transparent;
+    border: none;
+    color: #b8d8ff;
+    font-size: 20px;
+    cursor: pointer;
+}
+#terminal-close:hover {
+    color: #ffffff;
+}
+#terminal-output {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.terminal-input-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px;
+    border-top: 1px solid #31547c;
+    color: #6dafff;
+    flex-shrink: 0;
+}
+.terminal-input-line span {
+    white-space: nowrap;
+}
+#terminal-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font: inherit;
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    caret-color: #6dafff;
+}
+@keyframes terminal-open {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
 
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@media (max-width: 600px) {
+    #secret-terminal {
+        bottom: 12px;
+        right: 12px;
+        width: calc(100vw - 24px);
+        font-size: 12px;
+    }
+}

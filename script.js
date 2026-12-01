@@ -154,3 +154,101 @@ document.querySelector('#year').textContent = new Date().getFullYear();
   requestAnimationFrame(animate);
 })();
 
+/* What is this secret code for something secret? sudo apt install opsec shh  */
+(() => {
+  const terminal = document.querySelector('#secret-terminal');
+  const input = document.querySelector('#terminal-input');
+  const output = document.querySelector('#terminal-output');
+
+  function print(text) {
+    const line = document.createElement('div');
+    line.textContent = text;
+    output.appendChild(line);
+    output.scrollTop = output.scrollHeight;
+  }
+  function toggle() {
+    terminal.hidden = !terminal.hidden;
+    if (!terminal.hidden) input.focus();
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === '`' || e.key === '~') {
+      e.preventDefault();
+      toggle();
+    }
+    if (e.key === 'Escape') {
+      terminal.hidden = true;
+    }
+  });
+  document.querySelector('#terminal-close')
+    .addEventListener('click', toggle);
+  const commands = {
+    help: () => print(
+      'Available commands:\n' +
+      'help      - Show commands\n' +
+      'about     - About me\n' +
+      'skills    - My skills\n' +
+      'github    - Open GitHub\n' +
+      'theme     - Switch theme\n' +
+      'clear     - Clear terminal\n' +
+      'whoami    - Current user\n' +
+      'exit      - Close terminal'
+    ),
+    about: () => print(
+      "I'm Vejas, a developer and creator from Lithuania."
+    ),
+    skills: () => print(
+      'HTML, CSS, JS, Python, Java, C++, PCB Design'
+    ),
+    github: () => window.open(
+      'https://github.com/v4jas2020',
+      '_blank',
+      'noopener,noreferrer'
+    ),
+    theme: () => {
+      document.querySelector('.theme-toggle').click();
+      print('Theme changed.');
+    },
+    whoami: () => print('guest'), /* Who are u? */
+    clear: () => output.replaceChildren(),
+    exit: () => terminal.hidden = true,
+    sudo: () => print('Permission denied. Nice try :3'),
+    hackclub: () => print('Hack Club forever <3'),
+    secret: () => print(
+      'Achievement unlocked: Curious Developer.'
+    ),
+    'rm -rf /': () => print(
+      'You cannot destroy my portfolio :3. Are you trying to delete french language pack?'
+    )
+  };
+  const history = [];
+  let historyIndex = 0;
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      const cmd = input.value.trim().toLowerCase();
+      if (!cmd) return;
+      history.push(cmd);
+      historyIndex = history.length;
+
+      print('guest@vejas:~$ ' + cmd);
+      input.value = '';
+
+      if (Object.hasOwn(commands, cmd)) {
+        commands[cmd]();
+      } else {
+        print('Command not found: ' + cmd);
+      }
+    }
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      historyIndex = Math.max(0, historyIndex - 1);
+      input.value = history[historyIndex] || '';
+    }
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      historyIndex = Math.min(history.length, historyIndex + 1);
+      input.value = history[historyIndex] || '';
+    }
+  });
+})();
+
+

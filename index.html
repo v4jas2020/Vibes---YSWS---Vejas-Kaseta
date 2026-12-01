@@ -11,6 +11,30 @@
     <script src="script.js" defer>
     </script>
   </head>
+
+  <div id="secret-terminal" hidden>
+    <div class="terminal-header">
+        <span>● ● ●</span>
+        <span>guest@vejas:~</span>
+        <button id="terminal-close"
+                aria-label="Close terminal">×</button>
+    </div>
+
+    <div id="terminal-output">
+        Vejas Portfolio Terminal v1.0<br>
+        Type "help" to get started.
+    </div>
+
+    <div class="terminal-input-line">
+        <span>guest@vejas:~$</span>
+        <input id="terminal-input"
+               type="text"
+               aria-label="Terminal command"
+               autocomplete="off"
+               spellcheck="false">
+    </div>
+</div>
+
   <body>
     <a class="skip-link" href="#main">
       Skip to content

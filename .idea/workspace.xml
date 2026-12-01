@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="ffc23058-01a0-4681-8048-832b3276ae94" name="Changes" comment="AI changes">
+      <change beforePath="$PROJECT_DIR$/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "v4jas2020"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/v4jas2020/Vibes---YSWS---Vejas-Kaseta.git",
+    "accountId": "12193a57-1603-43f0-bd74-a45164ddbe73"
+  }
+}]]></component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.6643429070482558" />
+      <entry key="MS500" value="1.9214643626264352" />
+      <entry key="S2" value="2.097583669388923" />
+      <entry key="S5" value="4.490115408423565" />
+      <entry key="S10" value="9.787852240931475" />
+      <entry key="S30" value="22.762617920819046" />
+      <entry key="S60" value="32.71325765713091" />
+      <entry key="M2" value="42.74008189052313" />
+      <entry key="M5" value="66.83458983243096" />
+      <entry key="M10" value="118.85100755996672" />
+      <entry key="M15" value="168.24806168692353" />
+      <entry key="M30" value="276.22148824515926" />
+      <entry key="H1" value="395.5766581629021" />
+      <entry key="H2" value="498.5931640207755" />
+      <entry key="H4" value="569.7364004112972" />
+      <entry key="D1" value="643.3707275501436" />
+      <entry key="W1" value="657.5816381529331" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="2.893786505556547E-237" />
+      <entry key="S5" value="2.4243013025937985E-95" />
+      <entry key="S10" value="4.92371943005873E-48" />
+      <entry key="S30" value="1.7012354836714418E-16" />
+      <entry key="S60" value="1.3043141922005592E-8" />
+      <entry key="M2" value="1.1421699164613239E-4" />
+      <entry key="M5" value="0.027131003456181666" />
+      <entry key="M10" value="0.18808114338293647" />
+      <entry key="M15" value="0.3843353133308646" />
+      <entry key="M30" value="0.8396455531988347" />
+      <entry key="H1" value="1.280812942327099" />
+      <entry key="H2" value="1.5957396214657176" />
+      <entry key="H4" value="1.7851320859906525" />
+      <entry key="D1" value="1.9622669687188508" />
+      <entry key="W1" value="1.9945603697706331" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.8060617460741819" />
+      <entry key="MS500" value="1.3574872938687006" />
+      <entry key="S2" value="1.902030761416358" />
+      <entry key="S5" value="4.399458209630649" />
+      <entry key="S10" value="9.733228826058756" />
+      <entry key="S30" value="22.737661489646833" />
+      <entry key="S60" value="32.698772020337934" />
+      <entry key="M2" value="42.73200732330298" />
+      <entry key="M5" value="66.8534526833153" />
+      <entry key="M10" value="119.02342808256604" />
+      <entry key="M15" value="168.61371981016228" />
+      <entry key="M30" value="277.04322302000907" />
+      <entry key="H1" value="396.8445225997278" />
+      <entry key="H2" value="500.180964425267" />
+      <entry key="H4" value="571.5171056294662" />
+      <entry key="D1" value="645.3321829778627" />
+      <entry key="W1" value="659.5760806273342" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MEa80gEtwMq6Ko8lcK37NOnKIY" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "master",
+    "javascript.preferred.runtime.type.id": "node",
+    "last_opened_file_path": "C:/Users/227-SK-2/OneDrive - Klaipėdos moksleivių saviraiškos centras/Vėjas/hackclub/Ai_Your desinged app",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "com.intellij.air.settings.ai.providers"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-600ffca485a7-404c168c461c-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.8311.32" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="ffc23058-01a0-4681-8048-832b3276ae94" name="Changes" comment="" />
+      <created>1794918018406</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1794918018406</updated>
+      <workItem from="1794918019265" duration="8693000" />
+    </task>
+    <task id="LOCAL−00001" summary="AI changes">
+      <option name="closed" value="true" />
+      <created>1794919036168</created>
+      <option name="number" value="LOCAL−00001" />
+      <option name="presentableId" value="LOCAL−00001" />
+      <updated>1794919036168</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="AI changes" />
+    <option name="LAST_COMMIT_MESSAGE" value="AI changes" />
+  </component>
+</project>
