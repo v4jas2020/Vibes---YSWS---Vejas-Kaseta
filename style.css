@@ -379,3 +379,35 @@ footer > a:last-child {
     transform: none;
   }
 }
+
+
+.pcb-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.pcb-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+  transition: opacity 0.4s ease;
+}
+
+.pcb-card:hover .pcb-background {
+  opacity: 1;
+}
+
+.pcb-content {
+  position: relative;
+  z-index: 1;
+}
+
+[data-theme="dark"] .pcb-background {
+  opacity: 0.8;
+}
+
