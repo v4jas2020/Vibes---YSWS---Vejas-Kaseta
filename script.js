@@ -197,12 +197,27 @@ document.querySelector('#year').textContent = new Date().getFullYear();
       "I'm Vejas, a developer and creator from Lithuania."
     ),
     skills: () => print(
-      'HTML, CSS, JS, Python, Java, C++, PCB Design'
+        'HTML, CSS, JS, Python, Java, C++, PCB Design'
     ),
+
+    robotics: () => {
+        const lab = document.querySelector('#robotics-lab');
+
+        if (lab.hidden) {
+            document.querySelector('#robotics-toggle').click();
+        }
+
+        terminal.hidden = true;
+
+        lab.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+    },
     github: () => window.open(
-      'https://github.com/v4jas2020',
-      '_blank',
-      'noopener,noreferrer'
+        'https://github.com/v4jas2020',
+        '_blank',
+        'noopener,noreferrer'
     ),
     theme: () => {
       document.querySelector('.theme-toggle').click();
@@ -228,10 +243,8 @@ document.querySelector('#year').textContent = new Date().getFullYear();
       if (!cmd) return;
       history.push(cmd);
       historyIndex = history.length;
-
       print('guest@vejas:~$ ' + cmd);
       input.value = '';
-
       if (Object.hasOwn(commands, cmd)) {
         commands[cmd]();
       } else {
@@ -249,6 +262,251 @@ document.querySelector('#year').textContent = new Date().getFullYear();
       input.value = history[historyIndex] || '';
     }
   });
+})();
+(() => {
+    const lab = document.querySelector('#robotics-lab');
+    const canvas = document.querySelector('#robot-arena');
+    const toggle = document.querySelector('#robotics-toggle');
+    if (!lab || !canvas || !toggle) return;
+    const card = lab.closest('.robotics-card');
+    const ctx = canvas.getContext('2d');
+    const status = document.querySelector('#robot-status');
+    const rpm = document.querySelector('#robot-rpm');
+    const distance = document.querySelector('#robot-distance');
+    const edge = document.querySelector('#robot-edge');
+    const speed = document.querySelector('#robot-speed');
+    const arena = {
+        x: 300,
+        y: 180,
+        radius: 150
+    };
+    let mode = 'stop';
+    let motorRPM = 0;
+    let lastTime = 0;
+    let escapeTime = 0;
+    let frame = null;
+    let robot, enemy;
+    function reset() {
+        robot = { x: 230, y: 180, angle: -1 };
+        enemy = { x: 370, y: 200, angle: 0 };
+        mode = 'stop';
+        motorRPM = 0;
+        escapeTime = 0;
+        status.textContent = 'STANDBY';
+    }
+    reset();
+    function move(body, velocity, dt) {
+        body.x += Math.cos(body.angle) * velocity * dt;
+        body.y += Math.sin(body.angle) * velocity * dt;
+    }
+    function targetDistance() {
+        return Math.hypot(
+            enemy.x - robot.x,
+            enemy.y - robot.y
+        );
+    }
+    function targetAngle() {
+        return Math.atan2(
+            enemy.y - robot.y,
+            enemy.x - robot.x
+        );
+    }
+    function angleDifference(a, b) {
+        return Math.atan2(
+            Math.sin(a - b),
+            Math.cos(a - b)
+        );
+    }
+    function nearEdge() {
+        return Math.hypot(
+            robot.x - arena.x,
+            robot.y - arena.y
+        ) > arena.radius - 25;
+    }
+    function update(dt) {
+        const power = Number(speed.value) / 100;
+        motorRPM = 0;
+        if (mode === 'stop' || mode === 'victory') return;
+        if (nearEdge() && escapeTime <= 0) {
+            escapeTime = 0.8;
+        }
+        if (escapeTime > 0) {
+            escapeTime -= dt;
+            status.textContent = 'EDGE DETECTED';
+            motorRPM = 80 * power;
+            robot.angle = Math.atan2(
+                arena.y - robot.y,
+                arena.x - robot.x
+            );
+            move(robot, 65 * power, dt);
+            return;
+        }
+        const angle = targetAngle();
+        const detected =
+            targetDistance() < 180 &&
+            Math.abs(angleDifference(
+                angle, robot.angle
+            )) < 0.4;
+        const attacking =
+            mode === 'attack' ||
+            (mode === 'auto' && detected);
+        if (attacking) {
+            status.textContent = 'ATTACKING';
+            robot.angle = angle;
+            motorRPM = 200 * power;
+            move(robot, 130 * power, dt);
+            const gap = targetDistance();
+            if (gap < 35) {
+                enemy.x = robot.x +
+                    Math.cos(angle) * 35;
+
+                enemy.y = robot.y +
+                    Math.sin(angle) * 35;
+            }
+        } else {
+            status.textContent = 'SEARCHING';
+
+            motorRPM = 80 * power;
+            robot.angle += dt * 2.5 * power;
+        }
+        const enemyEdge = Math.hypot(
+            enemy.x - arena.x,
+            enemy.y - arena.y
+        );
+        if (enemyEdge > arena.radius) {
+            mode = 'victory';
+            motorRPM = 0;
+            status.textContent = 'VICTORY!';
+        }
+    }
+    function drawGrid() {
+        ctx.strokeStyle = '#182a40';
+        ctx.lineWidth = 1;
+
+        for (let x = 0; x < canvas.width; x += 20) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, canvas.height);
+            ctx.stroke();
+        }
+        for (let y = 0; y < canvas.height; y += 20) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(canvas.width, y);
+            ctx.stroke();
+        }
+    }
+    function drawArena() {
+        ctx.beginPath();
+        ctx.arc(
+            arena.x,
+            arena.y,
+            arena.radius,
+            0,
+            Math.PI * 2
+        );
+        ctx.fillStyle = '#19283c';
+        ctx.fill();
+        ctx.strokeStyle = '#dce7f3';
+        ctx.lineWidth = 6;
+        ctx.stroke();
+        ctx.fillStyle = '#8299b2';
+        ctx.fillRect(250, 160, 4, 40);
+        ctx.fillRect(350, 160, 4, 40);
+    }
+    function drawRobot(body, color, sensor) {
+        ctx.save();
+        ctx.translate(body.x, body.y);
+        ctx.rotate(body.angle);
+        if (sensor) {
+            ctx.beginPath();
+            ctx.moveTo(18, 0);
+            ctx.arc(18, 0, 180, -0.4, 0.4);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(90, 180, 255, 0.08)';
+            ctx.fill();
+            ctx.strokeStyle =
+                'rgba(90, 180, 255, 0.18)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+        }
+        ctx.fillStyle = '#080d16';
+        ctx.fillRect(-13, -20, 26, 7);
+        ctx.fillRect(-13, 13, 26, 7);
+        ctx.fillStyle = color;
+        ctx.fillRect(-17, -14, 34, 28);
+        ctx.fillStyle = '#b7c8db';
+        ctx.fillRect(13, -14, 7, 28);
+        ctx.fillStyle = '#162d45';
+        ctx.fillRect(-8, -8, 15, 16);
+        ctx.fillStyle = '#d8eaff';
+        ctx.fillRect(8, -6, 5, 5);
+        ctx.fillRect(8, 2, 5, 5);
+        ctx.restore();
+    }
+    function draw() {
+        ctx.clearRect(
+            0, 0, canvas.width, canvas.height
+        );
+        drawGrid();
+        drawArena();
+        drawRobot(enemy, '#bd6262', false);
+        drawRobot(robot, '#589dec', true);
+        rpm.textContent = Math.round(motorRPM);
+        distance.textContent =
+            (targetDistance() / 4).toFixed(1);
+        edge.textContent =
+            nearEdge() ? 'DETECTED' : 'CLEAR';
+    }
+    function animate(time) {
+        if (lab.hidden) {
+            frame = null;
+            return;
+        }
+        const dt = lastTime
+            ? Math.min((time - lastTime) / 1000, 0.05)
+            : 0;
+        lastTime = time;
+        update(dt);
+        draw();
+        frame = requestAnimationFrame(animate);
+    }
+    function toggleLab() {
+        lab.hidden = !lab.hidden;
+        card.classList.toggle(
+            'lab-open', !lab.hidden
+        );
+        toggle.textContent = lab.hidden
+            ? 'Open Robotics Lab'
+            : 'Close Robotics Lab';
+        if (!lab.hidden) {
+            lastTime = 0;
+            if (frame === null) {
+                frame = requestAnimationFrame(animate);
+            }
+        } else {
+            cancelAnimationFrame(frame);
+            frame = null;
+        }
+    }
+    toggle.addEventListener('click', toggleLab);
+    lab.querySelectorAll('[data-robot-mode]')
+        .forEach(button => {
+            button.addEventListener('click', () => {
+                const selected = button.dataset.robotMode;
+                if (selected === 'reset') {
+                    reset();
+                    return;
+                }
+                mode = selected;
+                if (mode === 'stop') {
+                    status.textContent = 'STANDBY';
+                    motorRPM = 0;
+                    escapeTime = 0;
+                }
+            });
+        });
+
 })();
 
 

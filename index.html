@@ -164,18 +164,48 @@
             </p>
           </div>
           </article>
-          <article class="interest-card">
-            <div>
-              <span class="card-number">
-                04
-              </span>
-              <h3>
-                Robotics
-              </h3>
-              <p>
-                I use some C++ for robots, have won multiple sumo bot competitions.
-              </p>
-            </div>
+          <article class="interest-card robotics-card">
+              <div>
+                  <span class="card-number">04</span>
+                  <h3>Robotics</h3>
+                  <p>
+                      I use some C++ for robots, have won
+                      multiple sumo bot competitions.
+                  </p>
+                  <button id="robotics-toggle" class="robotics-button">
+                      Open Robotics Lab
+                  </button>
+              </div>
+              <div id="robotics-lab" hidden>
+                  <div class="robotics-header">
+                      <span>ROBOTICS LAB // 01</span>
+                      <span id="robot-status">STANDBY</span>
+                  </div>
+                  <canvas id="robot-arena"
+                          width="600"
+                          height="360">
+                  </canvas>
+                  <div class="robot-controls">
+                      <button data-robot-mode="search">Search</button>
+                      <button data-robot-mode="attack">Attack</button>
+                      <button data-robot-mode="auto">Auto</button>
+                      <button data-robot-mode="stop">Stop</button>
+                      <button data-robot-mode="reset">Reset</button>
+                  </div>
+                  <div class="robot-telemetry">
+                      <span>Motor: <b id="robot-rpm">0</b> RPM</span>
+                      <span>Distance: <b id="robot-distance">0</b> cm</span>
+                      <span>Edge: <b id="robot-edge">CLEAR</b></span>
+                  </div>
+                  <div class="robot-speed">
+                      <label for="robot-speed">Motor power</label>
+                      <input id="robot-speed"
+                             type="range"
+                             min="25"
+                             max="100"
+                             value="100">
+                  </div>
+              </div>
           </article>
           <article class="interest-card">
             <div>
