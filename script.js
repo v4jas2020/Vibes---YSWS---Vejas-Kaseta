@@ -489,7 +489,11 @@ document.querySelector('#year').textContent = new Date().getFullYear();
             frame = null;
         }
     }
-    toggle.addEventListener('click', toggleLab);
+    toggle.addEventListener('click', (event) => {
+      event.preventDefault();
+      toggleLab();
+      console.log("Robotics Lab opened:", !lab.hidden);
+    });
     lab.querySelectorAll('[data-robot-mode]')
         .forEach(button => {
             button.addEventListener('click', () => {

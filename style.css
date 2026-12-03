@@ -514,9 +514,6 @@ footer > a:last-child {
 .robotics-button:hover {
     background: rgba(100, 156, 222, 0.15);
 }
-.robotics-card.lab-open {
-    grid-column: 1 / -1;
-}
 #robotics-lab {
     margin-top: 20px;
     padding: 16px;
